@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Splityz – Split Bills Easily</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Splityz helps you split bills fairly between friends. Add tip and see how much each person pays instantly.">
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 420px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8em;
+      margin-bottom: 5px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 0.95em;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 1em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 14px;
+      font-size: 1.05em;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #5a52e0;
+    }
+    .result {
+      margin-top: 25px;
+      font-size: 1.4em;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 0.8em;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Splityz</h1>
+    <div class="subtitle">Split bills fairly, in seconds</div>
+
+    <label>Total Bill ($)</label>
+    <input type="number" id="bill" placeholder="e.g. 120">
+
+    <label>Number of People</label>
+    <input type="number" id="people" placeholder="e.g. 4">
+
+    <label>Tip % (optional)</label>
+    <input type="number" id="tip" placeholder="e.g. 10">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">
+      No signup. No ads. Just simple splitting.
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const bill = parseFloat(document.getElementById("bill").value);
+      const people = parseInt(document.getElementById("people").value);
+      const tip = parseFloat(document.getElementById("tip").value) || 0;
+
+      if (!bill || !people || people <= 0) {
+        document.getElementById("result").innerText = "Please enter valid values.";
+        return;
+      }
+
+      const totalWithTip = bill + (bill * tip / 100);
+      const perPerson = totalWithTip / people;
+
+      document.getElementById("result").innerText =
+        `$${perPerson.toFixed(2)} per person`;
+    }
+  </script>
+</body>
+</html>
